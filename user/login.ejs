@@ -1,0 +1,27 @@
+<%- include ("header") %>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - Mizlala</title>
+  <link rel="stylesheet" href="/css/styleee.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  
+</head>
+<body>
+  <div class="login-container">
+    <div class="logo">Mizlala</div>
+    <h2>Login to Your Account</h2>
+    <form action="/login" method="post">
+      <input type="email" name="email" placeholder="Email address" required />
+      <input type="password" name="password" placeholder="Password" required />
+      <button type="submit">Login</button>
+    </form>
+    <div class="register-link">
+      New here? <a href="/register">Create an account</a>
+    </div>
+  </div>
+
+
+

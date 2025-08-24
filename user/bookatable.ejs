@@ -1,0 +1,43 @@
+<!--Book a Table Section -->
+
+<div id="bookatable" class="container-fluid py-5 d-flex align-items-center justify-content-center" style="background-color:whitesmoke;">
+    <div class="row g-4 justify-content-center w-100">
+  
+      <!-- Booking Form -->
+      <div class="col-lg-5 col-md-5 col-sm-12 fw-bold" style="font-family:'Playfair Display',serif; margin-top: rem;">
+        <div class="p-0">
+          <div class="card-body p-4">
+            <h1 class="card-title text-center mb-4 fw-bold fst-italic">Book a Table</h1>
+            <form action="/book_table" method="POST">
+              <div class="mb-3">
+                <label for="name" class="form-label">Full Name</label>
+                <input type="text" class="form-control" name="name" placeholder="Your Name" required style="border:none; border-bottom: 1px solid black; border-radius:0; background:transparent; box-shadow:none; outline:none;">
+              </div>
+              <div class="mb-3">
+                <label for="phone" class="form-label">Phone Number</label>
+                <input type="tel" class="form-control" name="phone" placeholder="Your Phone No." required style="border:none; border-bottom: 1px solid black; border-radius:0; background:transparent; box-shadow:none; outline:none;">
+          </div>
+            
+          <div class="mb-3">
+                <label for="date" class="form-label">Date</label>
+                <input type="date" class="form-control" name="date" required style="border:none; border-bottom: 1px solid black; border-radius:0; background:transparent; box-shadow:none; outline:none;">
+            </div>
+              
+            <div class="mb-3">
+                <label for="guests" class="form-label">Number of Guests </label>
+                <input type="number" class="form-control" name="guests" min="1" max="20" value="2" required style="border:none; border-bottom: 1px solid black; border-radius:0; background:transparent; box-shadow:none; outline:none;">
+            </div>
+              <div class="d-grid">
+                <button type="submit" class="btn btn-lg" style="background-color:grey;">Book Now</button>
+            </div>
+            </form>
+
+<% if (typeof result !== "undefined" && result) { %>
+    <div class="alert alert-success mt-3"><%= result %></div>
+  <% } %>
+      </div>
+      </div>
+      </div>
+  </div>
+  </div>
+  

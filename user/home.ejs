@@ -1,0 +1,366 @@
+<%- include("header") %>
+<!-- HERO SECTION -->
+<div class="position-relative vh-100 overflow-hidden">
+  <video class="position-absolute top-50 start-50 w-100 h-100 object-fit-cover translate-middle z-0" autoplay muted loop playsinline>
+    <source src="/images/newvideo.mp4" type="video/mp4">
+  </video>
+
+  <div class="container position-relative z-2 text-white d-flex flex-column justify-content-center align-items-center h-100 text-center">
+    <h1 class="display-3 fw-bold fst-italic text-shadow text">Welcome to Mizlala</h1>
+    <p class="lead mb-4 fst-italic info">Taste the soul of the Mediterranean</p>
+    <a href="/about" class="btn btn-light btn-lg">Explore More</a>
+  </div>
+</div>
+
+<!-- RESERVATION MODAL -->
+<div class="modal custom-fade-modal" id="reserveModal" tabindex="-1" aria-labelledby="reserveModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title" id="reserveModalLabel">Reserve a Table</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+        <form id="modalReservationForm">
+          <div class="mb-3">
+            <label for="modalName" class="form-label">Name:</label>
+            <input type="text" class="form-control" id="modalName" placeholder="Enter your name" required>
+          </div>
+          <div class="mb-3">
+            <label for="modalGuests" class="form-label">Number of Guests:</label>
+            <input type="number" class="form-control" id="modalGuests" placeholder="e.g., 2" required>
+          </div>
+          <div class="mb-3">
+            <label for="modalDate" class="form-label">Date:</label>
+            <input type="date" class="form-control" id="modalDate" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="modalphoneno" class="form-label">Phone No.</label>
+            <input type="text" class="form-control" id="modalphoneno" placeholder=" Enter your Number" required>
+          </div>
+        </form>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="submit" form="modalReservationForm" class="btn btn-primary">Reserve</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+<!-- Swiper -->
+<div class="carousel-container">
+  <!-- Swiper -->
+    <div class="swiper mySwiper swiper-container">
+      <div class="swiper-wrapper">
+        <!-- Slides -->
+        <div class="swiper-slide">
+          <div class="image-container">
+        <img src="/images/pizza.jpg" alt="Slide 1" class="carousel-image">
+      <div class="overlay">
+        <span class="dish-name">Pizza</span>
+      <span class="dish-price">$25</span>
+    <button class="cart-icon-btn" title="Add to cart">🛒</button>
+  </div>
+</div>
+</div>
+        <div class="swiper-slide">
+        <div class="image-container">
+        <img src="/images/biryani.jpg" alt="Slide 2" class="carousel-image">
+        <div class="overlay">
+          <span class="dish-name">Biryani</span>
+        <span class="dish-price">$15</span>
+      <button class="cart-icon-btn" title="Add to cart">🛒</button>
+    </div>
+  </div>
+  </div>
+        <div class="swiper-slide">
+        <div class="image-container">
+        <img src="/images/enchidillas.jpg" alt="Slide 3" class="carousel-image">
+        <div class="overlay">
+          <span class="dish-name">Enchiladas</span>
+        <span class="dish-price">$22</span>
+      <button class="cart-icon-btn" title="Add to cart">🛒</button>
+    </div>
+  </div>
+  </div>
+  <div class="swiper-slide">
+    <div class="image-container">
+    <img src="/images/dimsum.jpg" alt="Slide 3" class="carousel-image">
+    <div class="overlay">
+      <span class="dish-name">Dimsum</span>
+    <span class="dish-price">$16</span>
+  <button class="cart-icon-btn" title="Add to cart">🛒</button>
+</div>
+</div>
+</div>
+        <div class="swiper-slide">
+        <div class="image-container">
+        <img src="/images/spaghetti.jpg" alt="Slide 5" class="carousel-image">
+        <div class="overlay">
+          <span class="dish-name">Spaghetti</span>
+        <span class="dish-price">$20</span>
+      <button class="cart-icon-btn" title="Add to cart">🛒</button>
+    </div>
+    </div>
+    </div>
+
+    <div class="swiper-slide">
+      <div class="image-container">
+        <img src="/images/japchae.jpg" alt="Slide 6" class="carousel-image">
+        <div class="overlay">
+          <span class="dish-name">Japchae</span>
+        <span class="dish-price">$26</span>
+      <button class="cart-icon-btn" title="Add to cart">🛒</button>
+    </div>
+    </div>
+    </div>
+        <div class="swiper-slide">
+          <div class="image-container"><img src="/images/naan.jpg" alt="Slide 7" class="carousel-image">
+            <div class="overlay">
+              <span class="dish-name">Naan</span>
+            <span class="dish-price">$10/per</span>
+          <button class="cart-icon-btn" title="Add to cart">🛒</button>
+        </div>
+        </div>
+        </div>
+      </div>
+<!-- Navigation -->
+      <div class="swiper-button-next"></div>
+      <div class="swiper-button-prev"></div>
+<!-- Pagination -->
+      <div class="swiper-pagination"></div>
+    </div>
+  </div>
+<!-- Swiper JS -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js"></script>
+<!-- Initialization Script -->
+   <script>
+  const swiper = new Swiper(".mySwiper", {
+    effect: "coverflow",
+    grabCursor: false, 
+    centeredSlides: true,
+    slidesPerView: "1",
+    loop: true,
+    allowTouchMove: false, 
+    initialSlide: 1,
+    spaceBetween: -450,
+  
+    coverflowEffect: {
+      rotate: 50,
+      stretch: 0,
+      depth: 250,
+      modifier: 1.9,
+      slideShadows: false,
+    },
+  
+    pagination: {
+      el: ".swiper-pagination",
+      clickable: true,
+    },
+  
+    navigation: {
+      nextEl: ".swiper-button-next",
+      prevEl: ".swiper-button-prev",
+    },
+  
+    breakpoints: {
+      320: {
+        spaceBetween: -200,
+        coverflowEffect: { rotate: 30, stretch: 40, depth: 100 },
+      },
+      640: {
+        spaceBetween: -400,
+        coverflowEffect: { rotate: 40, stretch: 60, depth: 150 },
+      },
+      1024: {
+        spaceBetween: -650,
+        coverflowEffect: { rotate: 50, stretch: 75, depth: 200 },
+      },
+      1440: {
+        spaceBetween: -850,
+        coverflowEffect: { rotate: 60, stretch: 90, depth: 250 },
+      },
+    }
+  });
+</script>
+
+<!-- OUR MENU SECTION -->
+<section id="menu" class="py-3;">
+    <div class="container min-vh-100">
+      <h1 class="text-center mb-5 fw-bold fst-italic mt-5">Explore Our Cuisines 🍽️</h1>
+      <div class="row g-4">
+        
+        <!-- Cuisine 1 -->
+        <div class="col-md-6 col-lg-3">
+          <div class="card menu h-100 border-0 shadow-sm mt-0 section-to-animate">
+          <a href="/views/user/menu.ejs">
+            <img src="/images/italian.jpg" class="card-img-top menudish" alt="Italian Cuisine">
+          </a>
+            <div class="card-body text-center">
+              <h4 class="card-title">Italian</h4>
+              <p class="card-text">Classic pastas, wood-fired pizzas, and rich Mediterranean flavors.</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Cuisine 2 -->
+        <div class="col-md-6 col-lg-3">
+          <div class="card menu h-100 border-0 shadow-sm mt-5 section-to-animate">
+          <a href="/views/user/menu.ejs">
+            <img src="/images/eastaian.jpg" class="card-img-top menudish" alt="Japanese Cuisine">
+          </a>
+            <div class="card-body text-center">
+              <h4 class="card-title">East Asian</h4>
+              <p class="card-text">Elegant sushi, ramen bowls, tteokbokis and kimbap.</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Cuisine 3 -->
+        <div class="col-md-6 col-lg-3">
+          <div class="card menu h-100 border-0 shadow-sm mt-0 section-to-animate">
+          <a href="/views/user/menu.ejs">
+            <img src="/images/mexican.jpg" class="card-img-top menudish" alt="Mexican Cuisine">
+          </a>
+            <div class="card-body text-center">
+              <h4 class="card-title">Mexican</h4>
+              <p class="card-text">Bold tacos, burritos, and zesty spices from south of the border.</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Cuisine 4 -->
+        <div class="col-md-6 col-lg-3">
+          <div class="card menu h-100 border-0 shadow-sm mt-5 section-to-animate">
+          <a href="/views/user/menu.ejs">
+            <img src="/images/indian cuisine.jpg" class="card-img-top menudish" alt="Indian Cuisine">
+          </a>
+            <div class="card-body text-center">
+              <h4 class="card-title">Indian</h4>
+              <p class="card-text">Spiced curries, naan breads, and aromatic traditional dishes.</p>
+            </div>
+          </div>
+        </div>
+        <a href="/menu"><button class=" btn btn-success btn-menu" title="order now">Order Now</button></a>
+        
+      </div>
+    </div>
+  </section>
+
+<%- include("bookatable") %>
+
+<!-- WHY PEOPLE LOVE US SECTION -->
+<!-- Section -->
+<section style="background-color: #f8f9fa; padding: 60px 20px; font-family: 'Inter', 'Segoe UI', sans-serif;">
+  <div style="max-width: 1200px; margin: auto; text-align: center;">
+    <h1 style="font-weight: bold; margin-bottom: 50px; color: #212529; font-family: 'Times New Roman', Times, serif;">Why People Love Us🩶</h1>
+    
+    <div style="display: flex; flex-wrap: wrap; gap: 30px; justify-content: center;">
+
+      <!-- Block 1 -->
+      <div style="flex: 1; min-width: 260px; max-width: 320px; padding: 10px 20px;">
+        <i class="ti ti-leaf" style="font-size: 50px; color: #000; margin-bottom: 20px;"></i>
+        <h4 style="font-size: 17px; font-weight: 600; margin-bottom: 10px; color: #111;">Fresh Ingredients</h4>
+        <p style="font-size: 14.5px; color: #444;">Locally-sourced, seasonal ingredients ensure flavor and nutrition in every dish.</p>
+      </div>
+
+      <!-- Block 2 -->
+      <div style="flex: 1; min-width: 260px; max-width: 320px; padding: 10px 20px;">
+        <i class="ti ti-clock" style="font-size: 50px; color: #000; margin-bottom: 20px;"></i>
+        <h4 style="font-size: 17px; font-weight: 600; margin-bottom: 10px; color: #111;">Quick & Warm Service</h4>
+        <p style="font-size: 14.5px; color: #444;">Our friendly staff ensures your food is served fast, hot, and with a smile.</p>
+      </div>
+
+      <!-- Block 3 -->
+      <div style="flex: 1; min-width: 260px; max-width: 320px; padding: 10px 20px;">
+        <i class="ti ti-truck-delivery" style="font-size: 50px; color: #000; margin-bottom: 20px;"></i>
+        <h4 style="font-size: 17px; font-weight: 600; margin-bottom: 10px; color: #111;">Fast & Safe Delivery</h4>
+        <p style="font-size: 14.5px; color: #444;">Enjoy delicious food at home with our quick, hygienic, and reliable delivery service.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Gallery Section -->
+
+<!-- Carousel Section -->
+<section id="pinterest-gallery" class="py-5 bg-light";>
+  <div class="container">
+    <div id="galleryCarousel" class="carousel slide" data-bs-ride="carousel">
+
+    <div class="carousel-inner">
+        <!-- Slide 1: Our Space -->
+      <div class="carousel-item active">
+          <h1 class="text-center fw-bold mb-4 fst-italic fw-bold">...Our Spaces & Sections...</h1>
+        <div class="row" data-masonry='{"percentPosition": true }'>
+            <div class="col-sm-6 col-lg-4 mb-4 mt-3">
+              <img src="/images/res1.jpg" class="img-fluid rounded shadow-sm pinterest-gallery" alt="Food 1">
+            </div>
+            <div class="col-sm-6 col-lg-4 mb-4 mt-2">
+              <img src="/images/res2.jpg" class="img-fluid rounded shadow-sm pinterest-gallery" alt="Food 2">
+            </div>
+            <div class="col-sm-6 col-lg-4 mb-4 mt-2">
+              <img src="/images/res3.jpg" class="img-fluid rounded shadow-sm pinterest-gallery" alt="Food 3">
+            </div>
+            <div class="col-sm-6 col-lg-4 mb-4">
+              <img src="/images/res4.jpg" class="img-fluid rounded shadow-sm pinterest-gallery" alt="Food 4">
+    </div>
+      <div class="col-sm-6 col-lg-4 mb-4">
+              <img src="/images/res6.jpg" class="img-fluid rounded shadow-sm pinterest-gallery" alt="Food 5">
+      </div>
+    <div class="col-sm-6 col-lg-4 mb-4">
+              <img src="/images/res7.jpg" class="img-fluid rounded shadow-sm pinterest-gallery" alt="Food 6">
+        </div>
+      </div>
+    </div>
+          <!-- Carousel Controls -->
+      <button class="carousel-control-prev" type="button" data-bs-target="#galleryCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#galleryCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </button>
+
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION SECTION -->
+<section class="location" style="margin: 0; background-color: #f8f9fa; padding: 0;">
+  <div class="container text-center">
+    <h1 class="fst-italic mt-5">📍 Our Location</h1>
+    <p>5400 West Adams Blvd, Los Angeles, CA 9600</p>
+    <p><strong>Opening Hours:</strong> Mon–Sun: 11:00 AM – 10:00 PM</p>
+  </div>
+  <div class="map-wrapper">
+    <iframe
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d211613.17897091582!2d-118.66562390546875!3d34.032174200000014!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80c2b96530933e7f%3A0xbbb5a64c955d064c!2sMizlala%20West%20Adams!5e0!3m2!1sen!2sin!4v1743961167807!5m2!1sen!2sin" allowfullscreen=""
+    loading="lazy"
+    referrerpolicy="no-referrer-when-downgrade"></iframe>
+</div>
+</section>
+
+<!-- Required CDN -->
+
+<script src="https://unpkg.com/masonry-layout@4/dist/masonry.pkgd.min.js"></script>
+<script src="https://unpkg.com/imagesloaded@4/imagesloaded.pkgd.min.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const grid = document.querySelector('.row[data-masonry]');
+    if (grid) {
+      imagesLoaded(grid, function () {
+        new Masonry(grid, {
+          itemSelector: '.col-sm-6',
+          percentPosition: true
+        });
+      });
+    }
+  });
+</script>
+<%- include("footer") %>

@@ -1,0 +1,268 @@
+ <%- include("newhead") %> 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mizlala</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.4/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="/css/menu.css">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<!-- 🛍️ CART MODAL -->
+<div class="modal fade" id="cartModal" tabindex="-1" aria-labelledby="cartModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Your Cart</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body" id="cartItems"></div>
+      <div class="modal-footer">
+        <strong>Total: $<span id="cartTotal">0</span></strong>
+        <button class="btn btn-success" onclick="checkout()">Pay Now</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 🍽️ MENU SECTION -->
+<section id="menu" class="py-3" style="background-color: whitesmoke;">
+  <div class="container">
+    <h1 class="text-center fst-italic fw-bold mt-5">Our Menu🍱</h1>
+
+    <!-- Tabs Nav -->
+    <ul class="nav nav-tabs justify-content-center mt-5 main" id="menuTabs" role="tablist">
+      <li class="nav-item"><button class="nav-link active" id="italian-tab" data-bs-toggle="tab" data-bs-target="#italian">Italian 🇮🇹</button></li>
+      <li class="nav-item"><button class="nav-link" id="indian-tab" data-bs-toggle="tab" data-bs-target="#indian">Indian 🇮🇳</button></li>
+      <li class="nav-item"><button class="nav-link" id="mexican-tab" data-bs-toggle="tab" data-bs-target="#mexican">Mexican 🇲🇽</button></li>
+      <li class="nav-item"><button class="nav-link" id="asian-tab" data-bs-toggle="tab" data-bs-target="#asian">East Asian 🇰🇷🇯🇵🇨🇳</button></li>
+      <li class="nav-item"><button class="nav-link" id="beverages-tab" data-bs-toggle="tab" data-bs-target="#beverages">Beverages 🍷</button></li>
+    </ul>
+
+    <!-- Tabs Content Start -->
+    <div class="tab-content" id="menuTabsContent">
+
+      <!-- ITALIAN DISHES -->
+      <div class="tab-pane fade show active" id="italian" role="tabpanel">
+        <div class="row">
+          <div class="col-md-6 col-lg-3 mb-4 mt-3">
+            <img src="images/pizza.jpg" class="img-fluid rounded mb-2" alt="Margherita Pizza">
+            <p class="text-center">Margherita Pizza - $12 <button class="btn btn-sm btn-outline-primary" onclick="addToCart('Margherita Pizza', 12)">Add to Cart</button></p>
+          </div>
+          <div class="col-md-6 col-lg-3 mb-4 mt-3">
+            <img src="images/lasagna.jpg" class="img-fluid rounded mb-2" alt="Lasagna">
+            <p class="text-center">Lasagna - $14 <button class="btn btn-sm btn-outline-primary" onclick="addToCart('Lasagna', 14)">Add to Cart</button></p>
+          </div>
+          <div class="col-md-6 col-lg-3 mb-4 mt-3">
+            <img src="images/spaghetti.jpg" class="img-fluid rounded mb-2" alt="Spaghetti">
+            <p class="text-center">Spaghetti - $11 <button class="btn btn-sm btn-outline-primary" onclick="addToCart('Spaghetti', 11)">Add to Cart</button></p>
+          </div>
+          <div class="col-md-6 col-lg-3 mb-4 mt-3">
+            <img src="images/caprese salad.jpg" class="img-fluid rounded mb-2" alt="Caprese Salad">
+            <p class="text-center">Caprese Salad - $10 <button class="btn btn-sm btn-outline-primary" onclick="addToCart('Caprese Salad', 10)">Add to Cart</button></p>
+          </div>
+          <div class="col-md-6 col-lg-3 mb-4">
+            <img src="images/risotto.jpg" class="img-fluid rounded mb-2" alt="Risotto">
+            <p class="text-center">Risotto - $13 <button class="btn btn-sm btn-outline-primary" onclick="addToCart('Risotto', 13)">Add to Cart</button></p>
+          </div>
+          <div class="col-md-6 col-lg-3 mb-4">
+            <img src="images/alfreed.jpg" class="img-fluid rounded mb-2" alt="Fettuccine Alfredo">
+            <p class="text-center">Fettuccine Alfredo - $12 <button class="btn btn-sm btn-outline-primary" onclick="addToCart('Fettuccine Alfredo', 12)">Add to Cart</button></p>
+          </div>
+          <div class="col-md-6 col-lg-3 mb-4">
+            <img src="images/gnochi.jpg" class="img-fluid rounded mb-2" alt="Gnocchi">
+            <p class="text-center">Gnocchi - $11 <button class="btn btn-sm btn-outline-primary" onclick="addToCart('Gnocchi', 11)">Add to Cart</button></p>
+          </div>
+          <div class="col-md-6 col-lg-3 mb-4">
+            <img src="images/frittata.jpg" class="img-fluid rounded mb-2" alt="Frittata">
+            <p class="text-center">Frittata - $9 <button class="btn btn-sm btn-outline-primary" onclick="addToCart('Frittata', 9)">Add to Cart</button></p>
+          </div>
+        </div>
+      </div>
+      <!-- INDIAN DISHES -->
+      <div class="tab-pane fade" id="indian" role="tabpanel">
+        <div class="row">
+          <div class="col-md-6 col-lg-3 mb-4 mt-3">
+            <img src="images/butter chicken.jpg" class="img-fluid rounded mb-2" alt="Butter Chicken">
+            <p class="text-center">Butter Chicken - $13 <button class="btn btn-sm btn-outline-primary" onclick="addToCart('Butter Chicken', 13)">Add to Cart</button></p>
+          </div>
+          <div class="col-md-6 col-lg-3 mb-4 mt-3">
+            <img src="images/panner tikka.jpg" class="img-fluid rounded mb-2" alt="Paneer Tikka">
+            <p class="text-center">Paneer Tikka - $11 <button class="btn btn-sm btn-outline-primary" onclick="addToCart('Paneer Tikka', 11)">Add to Cart</button></p>
+          </div>
+          <div class="col-md-6 col-lg-3 mb-4 mt-3">
+            <img src="images/biryani.jpg" class="img-fluid rounded mb-2" alt="Biryani">
+            <p class="text-center">Biryani - $12 <button class="btn btn-sm btn-outline-primary" onclick="addToCart('Biryani', 12)">Add to Cart</button></p>
+          </div>
+          <div class="col-md-6 col-lg-3 mb-4 mt-3">
+            <img src="images/naan.jpg" class="img-fluid rounded mb-2" alt="Garlic Naan">
+            <p class="text-center">Garlic Naan - $4 <button class="btn btn-sm btn-outline-primary" onclick="addToCart('Garlic Naan', 4)">Add to Cart</button></p>
+          </div>
+          <div class="col-md-6 col-lg-3 mb-4">
+            <img src="images/tandoori .jpg" class="img-fluid rounded mb-2" alt="Tandoori Chicken">
+            <p class="text-center">Tandoori Chicken - $12 <button class="btn btn-sm btn-outline-primary" onclick="addToCart('Tandoori Chicken', 12)">Add to Cart</button></p>
+          </div>
+          <div class="col-md-6 col-lg-3 mb-4">
+            <img src="images/samosa.jpg" class="img-fluid rounded mb-2" alt="Samosa">
+            <p class="text-center">Samosa - $3 <button class="btn btn-sm btn-outline-primary" onclick="addToCart('Samosa', 3)">Add to Cart</button></p>
+          </div>
+          <div class="col-md-6 col-lg-3 mb-4">
+            <img src="images/dosa.jpg" class="img-fluid rounded mb-2" alt="Masala Dosa">
+            <p class="text-center">Masala Dosa - $6 <button class="btn btn-sm btn-outline-primary" onclick="addToCart('Masala Dosa', 6)">Add to Cart</button></p>
+          </div>
+          <div class="col-md-6 col-lg-3 mb-4">
+            <img src="images/korma.jpg" class="img-fluid rounded mb-2" alt="Chicken Korma">
+            <p class="text-center">Chicken Korma - $13 <button class="btn btn-sm btn-outline-primary" onclick="addToCart('Chicken Korma', 13)">Add to Cart</button></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- MEXICAN DISHES -->
+      <div class="tab-pane fade" id="mexican" role="tabpanel">
+        <div class="row">
+          <div class="col-md-6 col-lg-3 mb-4 mt-3">
+            <img src="images/tacos.jpg" class="img-fluid rounded mb-2" alt="Tacos">
+            <p class="text-center">Tacos - $10 <button class="btn btn-sm btn-outline-primary" onclick="addToCart('Tacos', 10)">Add to Cart</button></p>
+          </div>
+          <div class="col-md-6 col-lg-3 mb-4 mt-3">
+            <img src="images/guacomola.jpg" class="img-fluid rounded mb-2" alt="Guacamole">
+            <p class="text-center">Guacamole - $7 <button class="btn btn-sm btn-outline-primary" onclick="addToCart('Guacamole', 7)">Add to Cart</button></p>
+          </div>
+          <div class="col-md-6 col-lg-3 mb-4 mt-3">
+            <img src="images/enchidillas.jpg" class="img-fluid rounded mb-2" alt="Enchiladas">
+            <p class="text-center">Enchiladas - $12 <button class="btn btn-sm btn-outline-primary" onclick="addToCart('Enchiladas', 12)">Add to Cart</button></p>
+          </div>
+          <div class="col-md-6 col-lg-3 mb-4 mt-3">
+            <img src="images/quasidillas.jpg" class="img-fluid rounded mb-2" alt="Quesadillas">
+            <p class="text-center">Quesadillas - $11 <button class="btn btn-sm btn-outline-primary" onclick="addToCart('Quesadillas', 11)">Add to Cart</button></p>
+          </div>
+          <div class="col-md-6 col-lg-3 mb-4">
+            <img src="images/burritto.jpg" class="img-fluid rounded mb-2" alt="Burritos">
+            <p class="text-center">Burritos - $13 <button class="btn btn-sm btn-outline-primary" onclick="addToCart('Burritos', 13)">Add to Cart</button></p>
+          </div>
+          <div class="col-md-6 col-lg-3 mb-4">
+            <img src="images/tamales.jpg" class="img-fluid rounded mb-2" alt="Tamales">
+            <p class="text-center">Tamales - $9 <button class="btn btn-sm btn-outline-primary" onclick="addToCart('Tamales', 9)">Add to Cart</button></p>
+          </div>
+          <div class="col-md-6 col-lg-3 mb-4">
+            <img src="images/chiles en nogada.jpg" class="img-fluid rounded mb-2" alt="Chiles en Nogada">
+            <p class="text-center">Chiles en Nogada - $14 <button class="btn btn-sm btn-outline-primary" onclick="addToCart('Chiles en Nogada', 14)">Add to Cart</button></p>
+          </div>
+          <div class="col-md-6 col-lg-3 mb-4">
+            <img src="images/pozolo.jpg" class="img-fluid rounded mb-2" alt="Pozolo">
+            <p class="text-center">Pozolo - $8 <button class="btn btn-sm btn-outline-primary" onclick="addToCart('Pozolo', 8)">Add to Cart</button></p>
+          </div>
+        </div>
+      </div>
+      <!-- EAST ASIAN DISHES -->
+      <div class="tab-pane fade" id="asian" role="tabpanel">
+        <div class="row">
+          <div class="col-md-6 col-lg-3 mb-4 mt-3">
+            <img src="images/sushi.jpg" class="img-fluid rounded mb-2" alt="Sushi">
+            <p class="text-center">Sushi - $15 <button class="btn btn-sm btn-outline-primary" onclick="addToCart('Sushi', 15)">Add to Cart</button></p>
+          </div>
+          <div class="col-md-6 col-lg-3 mb-4 mt-3">
+            <img src="images/ramen.jpg" class="img-fluid rounded mb-2" alt="Ramen">
+            <p class="text-center">Ramen - $13 <button class="btn btn-sm btn-outline-primary" onclick="addToCart('Ramen', 13)">Add to Cart</button></p>
+          </div>
+          <div class="col-md-6 col-lg-3 mb-4 mt-3">
+            <img src="images/chicken.jpg" class="img-fluid rounded mb-2" alt="Kung Pao Chicken">
+            <p class="text-center">Kung Pao Chicken - $12 <button class="btn btn-sm btn-outline-primary" onclick="addToCart('Kung Pao Chicken', 12)">Add to Cart</button></p>
+          </div>
+          <div class="col-md-6 col-lg-3 mb-4 mt-3">
+            <img src="images/tteokboki.jpg" class="img-fluid rounded mb-2" alt="Tteokbokki">
+            <p class="text-center">Tteokbokki - $10 <button class="btn btn-sm btn-outline-primary" onclick="addToCart('Tteokbokki', 10)">Add to Cart</button></p>
+          </div>
+          <div class="col-md-6 col-lg-3 mb-4">
+            <img src="images/dimsum.jpg" class="img-fluid rounded mb-2" alt="Dim Sum">
+            <p class="text-center">Dim Sum - $9 <button class="btn btn-sm btn-outline-primary" onclick="addToCart('Dim Sum', 9)">Add to Cart</button></p>
+          </div>
+          <div class="col-md-6 col-lg-3 mb-4">
+            <img src="images/yakitori.jpg" class="img-fluid rounded mb-2" alt="Yakitori">
+            <p class="text-center">Yakitori - $10 <button class="btn btn-sm btn-outline-primary" onclick="addToCart('Yakitori', 10)">Add to Cart</button></p>
+          </div>
+          <div class="col-md-6 col-lg-3 mb-4">
+            <img src="images/japchae.jpg" class="img-fluid rounded mb-2" alt="Japchae">
+            <p class="text-center">Japchae - $11 <button class="btn btn-sm btn-outline-primary" onclick="addToCart('Japchae', 11)">Add to Cart</button></p>
+          </div>
+          <div class="col-md-6 col-lg-3 mb-4">
+            <img src="images/wagyubeef.jpg" class="img-fluid rounded mb-2" alt="Wagyu Beef">
+            <p class="text-center">Wagyu Beef - $20 <button class="btn btn-sm btn-outline-primary" onclick="addToCart('Wagyu Beef', 20)">Add to Cart</button></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- BEVERAGES -->
+      <div class="tab-pane fade" id="beverages" role="tabpanel">
+        <div class="row">
+          <div class="col-md-6 col-lg-3 mb-4 mt-3">
+            <img src="images/redwine.jpg" class="img-fluid rounded mb-2" alt="Red Wine">
+            <p class="text-center">Red Wine - $9 <button class="btn btn-sm btn-outline-primary" onclick="addToCart('Red Wine', 9)">Add to Cart</button></p>
+          </div>
+          <div class="col-md-6 col-lg-3 mb-4 mt-3">
+            <img src="images/lassi.jpg" class="img-fluid rounded mb-2" alt="Lassi">
+            <p class="text-center">Lassi - $4 <button class="btn btn-sm btn-outline-primary" onclick="addToCart('Lassi', 4)">Add to Cart</button></p>
+          </div>
+          <div class="col-md-6 col-lg-3 mb-4 mt-3">
+            <img src="images/mocktails.jpg" class="img-fluid rounded mb-2" alt="Mocktails">
+            <p class="text-center">Mocktails - $6 <button class="btn btn-sm btn-outline-primary" onclick="addToCart('Mocktails', 6)">Add to Cart</button></p>
+          </div>
+          <div class="col-md-6 col-lg-3 mb-4 mt-3">
+            <img src="images/soju.jpg" class="img-fluid rounded mb-2" alt="Soju">
+            <p class="text-center">Soju - $7 <button class="btn btn-sm btn-outline-primary" onclick="addToCart('Soju', 7)">Add to Cart</button></p>
+          </div>
+          <div class="col-md-6 col-lg-3 mb-4">
+            <img src="images/bubbletea.jpg" class="img-fluid rounded mb-2" alt="Bubble Tea">
+            <p class="text-center">Bubble Tea - $5 <button class="btn btn-sm btn-outline-primary" onclick="addToCart('Bubble Tea', 5)">Add to Cart</button></p>
+          </div>
+          <div class="col-md-6 col-lg-3 mb-4">
+            <img src="images/agua fresca.jpg" class="img-fluid rounded mb-2" alt="Agua Fresca">
+            <p class="text-center">Agua Fresca - $4 <button class="btn btn-sm btn-outline-primary" onclick="addToCart('Agua Fresca', 4)">Add to Cart</button></p>
+          </div>
+          <div class="col-md-6 col-lg-3 mb-4">
+            <img src="images/cha.jpg" class="img-fluid rounded mb-2" alt="Yuji Cha">
+            <p class="text-center">Yuji Cha - $3 <button class="btn btn-sm btn-outline-primary" onclick="addToCart('Yuji Cha', 3)">Add to Cart</button></p>
+          </div>
+          <div class="col-md-6 col-lg-3 mb-4">
+            <img src="images/matcha.jpg" class="img-fluid rounded mb-2" alt="Matcha">
+            <p class="text-center">Matcha - $5 <button class="btn btn-sm btn-outline-primary" onclick="addToCart('Matcha', 5)">Add to Cart</button></p>
+          </div>
+        </div>
+      </div> <!-- End Beverages -->
+    </div> <!-- End Tabs Content -->
+  </div> <!-- End Container -->
+</section>
+<!-- OFFCANVAS CART SIDEBAR -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="cartSidebar" aria-labelledby="cartSidebarLabel">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title" id="cartSidebarLabel">🛒 Your Cart</h5>
+    <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body d-flex flex-column justify-content-between">
+    
+    <!-- Items -->
+    <div id="cartItems" class="mb-4"></div>
+
+    <!-- Payment Section -->
+    <div>
+      <div class="mb-3">
+        <label for="paymentMethod" class="form-label">Select Payment Method</label>
+        <select id="paymentMethod" class="form-select">
+          <option value="card">Credit/Debit Card</option>
+          <option value="upi">UPI</option>
+          <option value="cash">Cash on Delivery</option>
+        </select>
+      </div>
+
+      <p class="fw-bold">Total: $<span id="cartTotal">0</span></p>
+      <button class="btn btn-success w-100" onclick="checkout()">Pay Now</button>
+    </div>
+  </div>
+</div>
+<%- include("footer") %>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.4/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/js/cart.js"></script>
+</body>
+</html>
